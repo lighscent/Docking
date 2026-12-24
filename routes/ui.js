@@ -4,10 +4,12 @@ const createDockerClient = require("../lib/dockerClient");
 const router = express.Router();
 const docker = createDockerClient();
 
-router.get("/containers", async (req, res) => {
+async function containersPage(req, res) {
     const containers = await docker.listContainers({ all: true });
     res.render("containers", { containers, active: "containers" });
-});
+}
+
+router.get("/containers", containersPage);
 
 router.get("/images", async (req, res) => {
     const images = await docker.listImages();
@@ -15,3 +17,4 @@ router.get("/images", async (req, res) => {
 });
 
 module.exports = router;
+module.exports.containersPage = containersPage;

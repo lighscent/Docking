@@ -24,7 +24,7 @@ app.use("/api/containers", containersRouter);
 app.use("/api/images", imagesRouter);
 app.use("/ui", uiRouter);
 
-app.get("/", (req, res) => res.redirect("/ui/containers"));
+app.get("/", uiRouter.containersPage);
 
 app.listen(PORT, () => {
     console.log(`Docking listening on http://0.0.0.0:${PORT}`);

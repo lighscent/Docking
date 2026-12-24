@@ -27,7 +27,7 @@
           <span class="text-sm font-semibold tracking-tight">Docking</span>
         </div>
         <nav class="flex flex-col gap-1 p-3 text-sm" aria-label="Main navigation">
-          <a href="/ui/containers" <%- current === "containers" ? 'aria-current="page"' : "" %> class="flex items-center gap-2.5 rounded-md px-3 py-2 text-muted transition-colors hover:bg-surface hover:text-ink aria-[current=page]:bg-accent/12 aria-[current=page]:text-accent">
+          <a href="/" <%- current === "containers" ? 'aria-current="page"' : "" %> class="flex items-center gap-2.5 rounded-md px-3 py-2 text-muted transition-colors hover:bg-surface hover:text-ink aria-[current=page]:bg-accent/12 aria-[current=page]:text-accent">
             <svg class="icon"><use href="#i-box" /></svg>Containers
           </a>
           <a href="/ui/images" <%- current === "images" ? 'aria-current="page"' : "" %> class="flex items-center gap-2.5 rounded-md px-3 py-2 text-muted transition-colors hover:bg-surface hover:text-ink aria-[current=page]:bg-accent/12 aria-[current=page]:text-accent">
@@ -43,7 +43,7 @@
             <svg class="icon text-accent"><use href="#i-box" /></svg>Docking
           </div>
           <nav class="flex gap-3 text-sm" aria-label="Main navigation">
-            <a href="/ui/containers" <%- current === "containers" ? 'aria-current="page"' : "" %> class="text-muted hover:text-ink aria-[current=page]:text-accent">Containers</a>
+            <a href="/" <%- current === "containers" ? 'aria-current="page"' : "" %> class="text-muted hover:text-ink aria-[current=page]:text-accent">Containers</a>
             <a href="/ui/images" <%- current === "images" ? 'aria-current="page"' : "" %> class="text-muted hover:text-ink aria-[current=page]:text-accent">Images</a>
           </nav>
         </header>
