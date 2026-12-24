@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @source "../views";
+@source "../public/js";
 
 @theme {
   --color-canvas: #0d1117;

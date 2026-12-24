@@ -1,0 +1,87 @@
+<%- include("partials/header") %>
+
+<% const name = container.Names[0].replace(/^\//, "");
+   const uptime = container.Status && /^Up\s+(.+)$/.test(container.Status) ? container.Status.match(/^Up\s+(.+)$/)[1] : "-"; %>
+
+<div id="containerPage" data-id="<%= container.Id %>">
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <div class="min-w-0">
+      <a href="/" class="mb-2 inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-accent">
+        <svg class="icon"><use href="#i-arrow-left" /></svg>Containers
+      </a>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="size-2.5 rounded-full <%= container.State === "running" ? "bg-success shadow-[0_0_8px_rgba(63,185,80,0.55)]" : container.State === "exited" ? "bg-danger" : "bg-warning" %>"></span>
+        <h1 class="truncate text-xl font-semibold tracking-tight" title="<%= name %>"><%= name %></h1>
+        <span class="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide <%= container.State === "running" ? "border-success/30 bg-success/10 text-success" : container.State === "exited" ? "border-danger/30 bg-danger/10 text-danger" : "border-warning/30 bg-warning/10 text-warning" %>"><%= container.State %></span>
+      </div>
+      <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+        <span class="font-mono"><%= container.Image %></span>
+        <span>Uptime: <%= uptime %></span>
+        <span class="font-mono"><%= container.Id.slice(0, 12) %></span>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-1.5">
+      <% if (container.State !== "running") { %>
+        <button class="btn btn-primary" onclick="actionContainer('<%= container.Id %>', 'start')">
+          <svg class="icon"><use href="#i-play" /></svg>Start
+        </button>
+      <% } %>
+      <% if (container.State === "running") { %>
+        <button class="btn btn-warning" onclick="actionContainer('<%= container.Id %>', 'stop')">
+          <svg class="icon"><use href="#i-stop" /></svg>Stop
+        </button>
+      <% } %>
+      <button class="btn" onclick="actionContainer('<%= container.Id %>', 'restart')">
+        <svg class="icon"><use href="#i-restart" /></svg>Restart
+      </button>
+      <button class="btn btn-danger" onclick="actionContainer('<%= container.Id %>', 'remove')">
+        <svg class="icon"><use href="#i-trash" /></svg>Remove
+      </button>
+    </div>
+  </div>
+
+  <div class="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
+    <div class="rounded-lg border border-line bg-surface px-4 py-3">
+      <div class="text-xs text-muted">CPU</div>
+      <div id="statCpu" class="mt-1 text-2xl font-semibold tabular-nums">—</div>
+      <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-line-soft"><div id="barCpu" class="h-full w-0 rounded-full bg-accent transition-[width] duration-500"></div></div>
+      <div id="statPids" class="mt-2 text-[11px] text-muted">—</div>
+    </div>
+    <div class="rounded-lg border border-line bg-surface px-4 py-3">
+      <div class="text-xs text-muted">Memory</div>
+      <div id="statMemory" class="mt-1 text-2xl font-semibold tabular-nums">—</div>
+      <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-line-soft"><div id="barMemory" class="h-full w-0 rounded-full bg-success transition-[width] duration-500"></div></div>
+      <div id="statMemorySub" class="mt-2 text-[11px] text-muted">—</div>
+    </div>
+    <div class="rounded-lg border border-line bg-surface px-4 py-3">
+      <div class="text-xs text-muted">Network</div>
+      <div id="statNetwork" class="mt-1 text-lg font-semibold tabular-nums">—</div>
+      <div class="mt-2 text-[11px] text-muted">Total received / sent</div>
+      <div id="statNetworkSub" class="mt-1 text-[11px] text-muted">&nbsp;</div>
+    </div>
+    <div class="rounded-lg border border-line bg-surface px-4 py-3">
+      <div class="text-xs text-muted">Storage</div>
+      <div id="statDisk" class="mt-1 text-lg font-semibold tabular-nums">—</div>
+      <div class="mt-2 text-[11px] text-muted" id="statDiskSub">Writable layer / rootfs</div>
+      <div id="statBlockIo" class="mt-1 text-[11px] text-muted">&nbsp;</div>
+    </div>
+  </div>
+
+  <div class="overflow-hidden rounded-lg border border-line bg-surface">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5">
+      <div class="flex items-center gap-2 text-sm font-semibold">
+        <svg class="icon text-accent"><use href="#i-terminal" /></svg>Console
+        <span id="consoleStatus" class="rounded-full border border-line bg-canvas px-2 py-0.5 text-[10px] font-normal text-muted">connecting</span>
+      </div>
+      <div class="flex gap-1.5">
+        <button id="consoleToggle" type="button" class="btn"><svg class="icon"><use href="#i-pause" /></svg>Pause</button>
+        <button id="consoleClear" type="button" class="btn">Clear</button>
+      </div>
+    </div>
+    <div id="consoleOutput" role="log" aria-label="Container console output" class="h-[420px] overflow-auto bg-sidebar px-4 py-3 font-mono text-xs leading-relaxed"></div>
+  </div>
+</div>
+
+<script src="/js/container.js"></script>
+<%- include("partials/footer") %>

@@ -11,6 +11,13 @@ async function containersPage(req, res) {
 
 router.get("/containers", containersPage);
 
+router.get("/containers/:id", async (req, res) => {
+    const containers = await docker.listContainers({ all: true });
+    const container = containers.find((c) => c.Id === req.params.id || c.Id.startsWith(req.params.id));
+    if (!container) return res.status(404).send("Container not found");
+    res.render("container", { container, active: "containers" });
+});
+
 router.get("/images", async (req, res) => {
     const images = await docker.listImages();
     res.render("images", { images, active: "images" });
