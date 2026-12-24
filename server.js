@@ -1,6 +1,6 @@
 const path = require("path");
 const express = require("express");
-const morgan = require("morgan");
+const log = require("logxpert");
 const cors = require("cors");
 require("dotenv").config();
 
@@ -18,7 +18,7 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
-app.use(morgan("dev"));
+app.use(log);
 
 app.use("/api/containers", containersRouter);
 app.use("/api/images", imagesRouter);

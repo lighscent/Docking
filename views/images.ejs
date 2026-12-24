@@ -1,36 +1,41 @@
 <%- include("partials/header") %>
 
-<div class="panel">
-  <div class="panel-header">
-    <div class="panel-title">Images</div>
-    <div class="panel-actions">
-      <button class="btn" onclick="location.reload()">Refresh</button>
-    </div>
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-xl font-semibold tracking-tight">Images</h1>
+    <p class="text-sm text-muted"><%= images.length %> local images</p>
   </div>
-  
-  <div class="row" style="margin-bottom: 1.5rem;">
-    <input id="imageName" placeholder="e.g. node:latest" />
-    <button class="btn" onclick="pullImage()">Pull Image</button>
+  <button class="btn" onclick="location.reload()">
+    <svg class="icon"><use href="#i-refresh" /></svg>Refresh
+  </button>
+</div>
+
+<div class="overflow-hidden rounded-lg border border-line bg-surface">
+  <div class="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
+    <input id="imageName" class="input-field max-w-md flex-1" placeholder="e.g. node:latest" aria-label="Image name" />
+    <button class="btn btn-primary" onclick="pullImage()">Pull Image</button>
   </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Repo:Tag</th>
-        <th>Image ID</th>
-        <th>Size</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% images.forEach((img) => { %>
-        <tr>
-          <td><strong><%= (img.RepoTags && img.RepoTags[0]) || "<none>" %></strong></td>
-          <td><code style="font-size: 0.85rem; color: #58a6ff;"><%= img.Id.slice(7, 19) %></code></td>
-          <td><%= (img.Size / 1024 / 1024).toFixed(1) %> MB</td>
+  <div tabindex="0" role="region" aria-label="Docker images" class="overflow-x-auto">
+    <table class="w-full border-separate border-spacing-0 text-left text-sm">
+      <thead>
+        <tr class="text-xs uppercase tracking-wider text-muted">
+          <th class="sticky top-0 z-10 bg-header px-4 py-2.5 font-medium">Repo:Tag</th>
+          <th class="sticky top-0 z-10 bg-header px-4 py-2.5 font-medium">Image ID</th>
+          <th class="sticky top-0 z-10 bg-header px-4 py-2.5 text-right font-medium">Size</th>
         </tr>
-      <% }) %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% images.forEach((img) => { %>
+          <tr class="odd:bg-white/[0.02] hover:bg-surface-hover/60">
+            <td class="border-b border-line-soft px-4 py-2.5 font-medium"><%= (img.RepoTags && img.RepoTags[0]) || "<none>" %></td>
+            <td class="border-b border-line-soft px-4 py-2.5 font-mono text-xs text-accent"><%= img.Id.slice(7, 19) %></td>
+            <td class="border-b border-line-soft px-4 py-2.5 text-right tabular-nums"><%= (img.Size / 1024 / 1024).toFixed(1) %> MB</td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
 </div>
 
 <%- include("partials/footer") %>
