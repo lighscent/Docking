@@ -27,8 +27,15 @@
       </thead>
       <tbody>
         <% images.forEach((img) => { %>
+          <% const tag = (img.RepoTags && img.RepoTags[0]) || ""; %>
           <tr class="odd:bg-white/[0.02] hover:bg-surface-hover/60">
-            <td class="border-b border-line-soft px-4 py-2.5 font-medium"><%= (img.RepoTags && img.RepoTags[0]) || "<none>" %></td>
+            <td class="border-b border-line-soft px-4 py-2.5 font-medium">
+              <% if (tag && !tag.startsWith("<none>")) { %>
+                <%= tag %>
+              <% } else { %>
+                <span class="inline-flex rounded border border-line bg-canvas px-1.5 py-0.5 text-[11px] font-normal text-muted">untagged</span>
+              <% } %>
+            </td>
             <td class="border-b border-line-soft px-4 py-2.5 font-mono text-xs text-accent"><%= img.Id.slice(7, 19) %></td>
             <td class="border-b border-line-soft px-4 py-2.5 text-right tabular-nums"><%= (img.Size / 1024 / 1024).toFixed(1) %> MB</td>
           </tr>
