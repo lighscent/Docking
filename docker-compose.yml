@@ -1,0 +1,18 @@
+services:
+  docking:
+    build: .
+    ports:
+      - "${PORT:-1703}:${PORT:-1703}"
+    environment:
+      PORT: ${PORT:-1703}
+      DOTENV_CONFIG_QUIET: "true"
+    group_add:
+      - "${DOCKER_GID:-103}"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
